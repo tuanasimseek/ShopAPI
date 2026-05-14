@@ -1,6 +1,13 @@
 @ShopAPI_HostAddress = http://localhost:5083
 
-GET {{ShopAPI_HostAddress}}/weatherforecast/
+### Tüm ürünleri getir
+GET {{ShopAPI_HostAddress}}/api/products
 Accept: application/json
 
-###
+### ID'ye göre ürün getir
+GET {{ShopAPI_HostAddress}}/api/products/1
+Accept: application/json
+
+### Olmayan ürün — 404 dönmeli
+GET {{ShopAPI_HostAddress}}/api/products/999
+Accept: application/json

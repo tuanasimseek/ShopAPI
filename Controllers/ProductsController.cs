@@ -32,4 +32,26 @@ public class ProductsController : ControllerBase
 
         return Ok(product);
     }
+
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] Product product)
+    {
+        var created = await _productService.CreateAsync(product);
+        return CreatedAtAction(nameof(GetById), new {id = created.Id},created);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(int id, [FromBody] Product product)
+    {
+        if(id != product.Id) return BadRequest();
+        await _productService.UpdateAsync(product);
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await _productService.DeleteAsync(id);
+        return NoContent();
+    }
 }
